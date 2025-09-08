@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package benchmark;
+
+option go_package = "grpc-benchmark/proto";
+
+service BenchmarkService {
+  rpc ProcessRequest(BenchmarkRequest) returns (BenchmarkResponse);
+}
+
+message BenchmarkRequest {
+  string id = 1;
+  string name = 2;
+  int64 timestamp = 3;
+  bytes data = 4;
+}
+
+message BenchmarkResponse {
+  string id = 1;
+  string name = 2;
+  int64 timestamp = 3;
+  bytes data = 4;
+  bool success = 5;
+}
